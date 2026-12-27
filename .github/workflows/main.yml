@@ -10,21 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: antoniodamico504-cmyk/antonio-iptv
-          path: ref-repo
       - name: Create Mediaset Infinity Icon, Valid Config and Package WGT
         run: |
           sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
           pip install pillow
           python3 -c "from PIL import Image, ImageDraw, ImageFont; img=Image.new('RGB',(256,256),'#041026'); d=ImageDraw.Draw(img); f1=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',115); d.text((62,10),'∞',fill='#00a8ff',font=f1); f2=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',28); d.text((42,145),'MEDIASET',fill='#ffffff',font=f2); f3=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',30); d.text((46,182),'INFINITY',fill='#00a8ff',font=f3); img.save('icon.png')"
-          cp ref-repo/config.xml config.xml
-          sed -i 's/skyqhub01/medinf001/g; s/Sky Q Hub/Mediaset Infinity/g; s/Sky Q/Mediaset Infinity/g' config.xml
+          gh release download --repo antoniodamico504-cmyk/sicilia-prime -p "*.wgt" -O ref.wgt
+          unzip -p ref.wgt config.xml > config.xml
+          sed -i 's/nflxtv001/medinf001/g; s/skyqhub01/medinf001/g; s/Netflix TV/Mediaset Infinity/g; s/Sky Q Hub/Mediaset Infinity/g; s/Sky Q/Mediaset Infinity/g' config.xml
           zip -r mediaset_infinity.wgt config.xml index.html icon.png
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Mediaset Infinity v1.0.${{ github.run_number }}
+          tag_name: v2.0.${{ github.run_number }}
+          name: Mediaset Infinity v2.0.${{ github.run_number }}
           files: mediaset_infinity.wgt
