@@ -159,7 +159,7 @@ jobs:
           #prog-bar{flex:1;height:10px;background:rgba(255,255,255,.25);border-radius:99px;position:relative}
           #prog-fill{width:0%;height:100%;background:var(--accent);border-radius:99px;position:relative}
           #prog-dot{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--accent);position:absolute;right:-12px;top:-7px}
-          </style></head>'''
+          </style></head><body>'''
           open('index.html','w',encoding='utf-8').write(css + '\n' + body_part)
           "
           gh release download --repo antoniodamico504-cmyk/sicilia-prime -p "*.wgt" -O ref.wgt
@@ -171,9 +171,10 @@ jobs:
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v18.0.${{ github.run_number }}
-          name: Premium v18.0.${{ github.run_number }}
+          tag_name: v20.0.${{ github.run_number }}
+          name: Premium v20.0.${{ github.run_number }}
           files: premium.wgt
+
 
 
 
