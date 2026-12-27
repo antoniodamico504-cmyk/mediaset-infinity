@@ -10,15 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate Clean Premium App and Package WGT
+      - name: Build Complete Premium App
         run: |
           sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
           pip install pillow
           python3 -c "from PIL import Image, ImageDraw, ImageFont; img=Image.new('RGB',(256,256),'#050e24'); d=ImageDraw.Draw(img); d.rounded_rectangle([12,12,244,244],radius=42,fill='#08183b',outline='#facc15',width=6); f1=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',38); d.text((28,96),'PREMIUM',fill='#facc15',font=f1); d.rectangle([48,148,208,154],fill='#38bdf8'); img.save('icon.png')"
           python3 -c "
           s = open('index.html', encoding='utf-8', errors='ignore').read()
-          b = s.find('<div id=\"welcome-screen\"')
-          body_part = s[b:] if b >= 0 else ''
+          s = s.replace('tvg-logo=\"([^\"]*)\"','tvg-logo=\"(.*?)\"').replace('group-title=\"([^\"]*)\"','group-title=\"(.*?)\"')
+          i = s.find('<div id=\"welcome-screen\"')
+          body_part = s[i:] if i >= 0 else ''
+          if '</body>' not in body_part: body_part += '\n</body></html>'
           css = '''<!DOCTYPE html><html lang=\"it\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=1920, height=1080, initial-scale=1.0\"><title>Premium</title>
           <script type=\"text/javascript\" src=\"\$WEBAPIS/webapis/webapis.js\"></script>
           <style>
@@ -171,9 +173,10 @@ jobs:
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v20.0.${{ github.run_number }}
-          name: Premium v20.0.${{ github.run_number }}
+          tag_name: v21.0.${{ github.run_number }}
+          name: Premium v21.0.${{ github.run_number }}
           files: premium.wgt
+
 
 
 
