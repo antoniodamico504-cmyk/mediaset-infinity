@@ -65,8 +65,10 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 .more-pill{padding:3px 14px;border-radius:99px;background:rgba(255,255,255,.12);font-size:15px;font-weight:800;color:#e2e8f0}
 .h-row{display:flex;gap:16px;overflow:hidden;padding:3px}
 .poster-item{width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:5px}
-.poster-box{width:220px;height:310px;border-radius:12px;overflow:hidden;border:3px solid rgba(250,204,21,.75);position:relative;background:#03091a;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-.poster-item.focused .poster-box{border:4px solid #fff;transform:scale(1.04);box-shadow:0 0 28px rgba(250,204,21,.95)}
+.poster-box{width:220px;height:310px;border-radius:22px;overflow:hidden;border:3px solid rgba(250,204,21,.75);position:relative;background:#03091a;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+
+.poster-box img{width:100%;height:100%;object-fit:cover;background:#03091a}
+
 .poster-box img{width:100%;height:100%;object-fit:contain;background:#03091a}
 .rate-badge{position:absolute;bottom:6px;right:6px;background:rgba(10,14,24,.92);border:1px solid #facc15;color:#facc15;padding:2px 8px;border-radius:6px;font-size:14px;font-weight:900;z-index:5}
 .qual-tag{position:absolute;top:6px;left:6px;background:#facc15;color:#03091a;border:1px solid #fff;padding:2px 9px;border-radius:5px;font-size:14px;font-weight:900;z-index:5}
