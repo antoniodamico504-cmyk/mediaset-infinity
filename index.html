@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=3840, height=2160, initial-scale=1.0"><title>Premium</title>
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080, initial-scale=1.0"><title>Premium</title>
+
 
 <script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"></script>
 <style>
@@ -15,22 +16,23 @@ body.p-dazn{--bg:radial-gradient(circle at 80% 15%,#3d4005 0%,#121303 55%,#08080
 body.p-disney{--bg:radial-gradient(circle at 80% 15%,#0a2e7a 0%,#04102e 55%,#020614 100%);--panel:rgba(8,22,58,.95);--accent:#2563eb;--accentText:#fff;--border:rgba(56,130,246,.6);--sub:#bfdbfe}
 body.p-paramount{--bg:radial-gradient(circle at 80% 15%,#0044b3 0%,#04173d 55%,#020a1f 100%);--panel:rgba(6,24,66,.95);--accent:#0064FF;--accentText:#fff;--border:rgba(0,100,255,.6);--sub:#bfdbfe}
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
-html{width:3840px;height:2160px;overflow:hidden;background:transparent !important}
-body{width:1920px;height:1080px;zoom:2;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Segoe UI',Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+html{width:1920px;height:1080px;overflow:hidden;background:transparent !important}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Segoe UI',Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
 body.playing{background:transparent !important}
 body.playing #live-view,body.playing #live-right,body.playing #tv-frame,body.playing #video-box,body.playing #av-player{background:transparent !important}
-body.playing #live-view::before{content:'';position:fixed;inset:0;background:var(--bg);-webkit-mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);-webkit-mask-position:0 0,2200px 188px;-webkit-mask-size:3840px 2160px,1200px 600px;-webkit-mask-repeat:no-repeat;-webkit-mask-composite:xor;mask-composite:exclude;z-index:-2;pointer-events:none}
+body.playing #live-view::before{content:'';position:fixed;inset:0;background:var(--bg);-webkit-mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);-webkit-mask-position:0 0,1100px 94px;-webkit-mask-size:1920px 1080px,600px 300px;-webkit-mask-repeat:no-repeat;-webkit-mask-composite:xor;mask-composite:exclude;z-index:-2;pointer-events:none}
 
 
 
 
 
 body.fs #topbar,body.fs #footer-bar,body.fs #live-cats,body.fs #live-chs,body.fs #live-info,body.fs #home-view,body.fs #plat-view,body.fs #grid-view,body.fs #guide-view,body.fs #detail-view,body.fs #settings-view,body.fs #tv-brand,body.fs #tv-neck,body.fs #tv-base,body.fs #live-view::before{display:none !important}
-body.fs #live-view,body.fs #live-right{padding:0 !important;width:3840px !important;height:2160px !important}
-body.fs #video-box{position:fixed;inset:0;width:3840px;height:2160px;border:none;border-radius:0;z-index:900}
-
-
+body.fs #live-view,body.fs #live-right{padding:0 !important;width:1920px !important;height:1080px !important}
 body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none;border-radius:0;z-index:900}
+
+
+
+
 .sky-mini{font-weight:900;letter-spacing:-0.5px;background:linear-gradient(90deg,#ff3b00 0%,#ff006e 38%,#8338ec 72%,#0096ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
 .sky-orig-light{font-weight:400;letter-spacing:-0.5px;background:linear-gradient(90deg,#ff3b00 0%,#ff006e 38%,#8338ec 72%,#0096ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
 #topbar{height:76px;padding:12px 44px;display:flex;align-items:center;justify-content:space-between;z-index:50}
@@ -307,7 +309,8 @@ function setTheme(c){document.body.classList.remove('p-netflix','p-mediaset','p-
 
 function fmtT(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc;}
 function updProg(){try{var c=webapis.avplay.getCurrentTime()||0,d=webapis.avplay.getDuration()||0;document.getElementById('t-cur').textContent=fmtT(c);document.getElementById('t-tot').textContent=d>0?fmtT(d):'LIVE';document.getElementById('prog-fill').style.width=(d>0?Math.min(100,(c/d)*100):100)+'%';}catch(e){}}
-function setRect(){try{if(document.body.classList.contains('fs')){webapis.avplay.setDisplayRect(0,0,3840,2160);webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN');}else{webapis.avplay.setDisplayRect(2208,204,1240,640);webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX');}}catch(e){}}
+function setRect(){try{if(document.body.classList.contains('fs')){webapis.avplay.setDisplayRect(0,0,1920,1080);webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN');}else{webapis.avplay.setDisplayRect(1100,94,600,300);webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX');}}catch(e){}}
+
 
 
 
