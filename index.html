@@ -161,7 +161,7 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 </div>
 <div id="intro-splash" style="position:fixed;inset:0;background:radial-gradient(circle at 22% 45%,rgba(255,180,0,.85) 0%,rgba(219,39,119,.85) 38%,rgba(37,99,235,.9) 72%,#0f172a 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden">
   <div style="position:relative;z-index:5;background:#facc15;color:#03091a;font-size:28px;font-weight:900;letter-spacing:4px;padding:6px 26px;border-radius:10px;border:3px solid #fff;box-shadow:0 0 30px rgba(250,204,21,.9);margin-bottom:18px">4K ULTRA HD</div>
-  <div style="position:relative;z-index:5;background:#facc15;color:#03091a;font-size:28px;font-weight:900;letter-spacing:4px;padding:6px 26px;border-radius:10px;border:3px solid #fff;box-shadow:0 0 30px rgba(250,204,21,.9);margin-bottom:18px">4K ULTRA HD</div>
+  
   <div style="position:relative;z-index:5;display:flex;align-items:center;gap:22px">
     <span style="font-size:128px;font-weight:900;color:#fff;letter-spacing:-2px;text-shadow:0 6px 30px rgba(0,0,0,.45)">sky</span>
     <span style="font-size:124px;font-weight:400;color:#fff;letter-spacing:2px;padding:8px 42px 18px 42px;border:3px solid rgba(255,255,255,.65);border-top:18px solid rgba(255,255,255,.28);border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04));box-shadow:0 12px 40px rgba(0,0,0,.4)">glass</span>
@@ -302,7 +302,8 @@ function setTheme(c){document.body.classList.remove('p-netflix','p-mediaset','p-
 
 function fmtT(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc;}
 function updProg(){try{var c=webapis.avplay.getCurrentTime()||0,d=webapis.avplay.getDuration()||0;document.getElementById('t-cur').textContent=fmtT(c);document.getElementById('t-tot').textContent=d>0?fmtT(d):'LIVE';document.getElementById('prog-fill').style.width=(d>0?Math.min(100,(c/d)*100):100)+'%';}catch(e){}}
-function setRect(){try{if(document.body.classList.contains('fs')){webapis.avplay.setDisplayRect(0,0,1920,1080);webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN');}else{webapis.avplay.setDisplayRect(1100,98,600,300);webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX');}}catch(e){}}
+function setRect(){try{if(document.body.classList.contains('fs')){webapis.avplay.setDisplayRect(0,0,1920,1080);webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_FULL_SCREEN');}else{webapis.avplay.setDisplayRect(733,65,400,200);webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX');}}catch(e){}}
+
 
 
 
