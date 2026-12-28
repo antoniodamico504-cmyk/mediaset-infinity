@@ -18,7 +18,8 @@ jobs:
           gh release download --repo antoniodamico504-cmyk/sicilia-prime -p "*.wgt" -O ref.wgt
           unzip -p ref.wgt config.xml > config.xml
           sed -i 's/nflxtv001/premtv001/g; s/skyqhub01/premtv001/g; s/Netflix TV/Premium/g; s/Sky Q Hub/Premium/g; s/Sky Q/Premium/g' config.xml
-          zip -r premium.wgt config.xml index.html icon.png
+                    zip -r premium.wgt config.xml index.html icon.png *.jpg 2>/dev/null || zip -r premium.wgt config.xml index.html icon.png
+
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish Release
