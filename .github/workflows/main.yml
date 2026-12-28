@@ -18,6 +18,8 @@ jobs:
           gh release download --repo antoniodamico504-cmyk/sicilia-prime -p "*.wgt" -O ref.wgt
           unzip -p ref.wgt config.xml > config.xml
           sed -i 's/nflxtv001/premtv001/g; s/skyqhub01/premtv001/g; s/Netflix TV/Premium/g; s/Sky Q Hub/Premium/g; s/Sky Q/Premium/g' config.xml
+                    python3 -c "import glob; from PIL import Image; [Image.open(f).convert('RGB').resize((1920,1080)).save(f,quality=82,optimize=True) for f in glob.glob('*.jpg')]" 2>/dev/null || true
+
                     zip -r premium.wgt config.xml index.html icon.png *.jpg 2>/dev/null || zip -r premium.wgt config.xml index.html icon.png
 
         env:
