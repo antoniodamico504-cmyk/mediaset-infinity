@@ -178,6 +178,8 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 @keyframes skyFadeZoom{0%{opacity:0;transform:scale(0.86)}100%{opacity:1;transform:scale(1)}}
 #intro-splash{transition:opacity 0.8s ease-out}
 #intro-splash > div{animation:skyFadeZoom 1.2s cubic-bezier(0.22,1,0.36,1) forwards}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.poster-item,.p-card,.ch-item,.ep-row,.tpill,.pb,.dbtn{will-change:transform;transform:translateZ(0);transition:transform .08s ease-out!important}
+
 </style></head><body>
 
 <div id="exit-modal" style="position:fixed;inset:0;background:rgba(2,6,18,.88);z-index:9998;display:none;align-items:center;justify-content:center">
