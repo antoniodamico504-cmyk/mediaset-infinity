@@ -65,15 +65,16 @@ body.fs #video-box{position:fixed;inset:0;width:1920px;height:1080px;border:none
 .sec-title{font-size:calc(19px * var(--scale));font-weight:900;color:#fff;border-left:5px solid #facc15;padding-left:10px}
 .more-pill{padding:3px 14px;border-radius:99px;background:rgba(255,255,255,.12);font-size:15px;font-weight:800;color:#e2e8f0}
 .h-row{display:flex;gap:16px;overflow:hidden;padding:3px}
-.poster-item{width:232px;flex-shrink:0;display:flex;flex-direction:column;background:rgba(10,30,72,.92);border-radius:22px;overflow:hidden;border:3px solid rgba(250,204,21,.75);box-shadow:0 8px 22px rgba(0,0,0,.55);transition:transform .14s,border-color .14s,box-shadow .14s}
-.poster-item.focused{transform:scale(1.06);border-color:#ffffff;box-shadow:0 0 28px rgba(255,255,255,.95)}
-.poster-box{width:100%;height:295px;position:relative;background:#03091a}
+.poster-item{width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;transition:transform .14s}
+.poster-item.focused{transform:scale(1.06)}
+.poster-box{width:220px;height:310px;border-radius:22px;overflow:hidden;border:3px solid rgba(250,204,21,.75);position:relative;background:#03091a;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.poster-item.focused .poster-box{border-color:#ffffff;box-shadow:0 0 28px rgba(255,255,255,.95)}
 .poster-box img{width:100%;height:100%;object-fit:cover;background:#03091a}
+.rate-badge{position:absolute;bottom:6px;right:6px;background:rgba(3,9,26,.92);border:1.5px solid #facc15;color:#facc15;font-weight:900;font-size:15px;padding:2px 8px;border-radius:8px}
+.qual-tag{position:absolute;top:6px;left:6px;background:rgba(250,204,21,.95);color:#03091a;font-weight:900;font-size:13px;padding:2px 8px;border-radius:6px;letter-spacing:1px}
+.poster-name{font-size:calc(15px * var(--scale));font-weight:800;color:#fff;line-height:1.2;height:38px;overflow:hidden}
+.poster-item.focused .poster-name{color:#facc15}
 
-.rate-badge{position:absolute;bottom:6px;right:6px;background:rgba(10,14,24,.92);border:1px solid #facc15;color:#facc15;padding:2px 8px;border-radius:6px;font-size:14px;font-weight:900;z-index:5}
-.qual-tag{position:absolute;top:6px;left:6px;background:#facc15;color:#03091a;border:1px solid #fff;padding:2px 9px;border-radius:5px;font-size:14px;font-weight:900;z-index:5}
-.poster-name{font-size:calc(15px * var(--scale));font-weight:700;color:#f1f5f9;line-height:1.15;height:36px;overflow:hidden}
-.poster-name{padding:7px 10px;font-size:calc(15px * var(--scale));font-weight:800;color:#fff;line-height:1.2;height:50px;overflow:hidden}
 
 #live-view{flex:1;display:none;padding:8px 44px 12px 44px;gap:20px;overflow:hidden}
 #live-cats{width:300px;background:var(--panel);border-radius:18px;border:1px solid var(--border);padding:14px;display:flex;flex-direction:column}
