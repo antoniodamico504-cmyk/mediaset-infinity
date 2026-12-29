@@ -418,6 +418,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var _origPlayVod=play;play=function(it){var isVod=it&&(it.type==='vod'||it.type==='series'||it.series_id||S.tab==='vod'||S.tab==='series');if(isVod)document.body.classList.add('vod-mode');else document.body.classList.remove('vod-mode');return _origPlayVod.apply(this,arguments);};
 
 
+
 </script>
 </body>
 </html>
