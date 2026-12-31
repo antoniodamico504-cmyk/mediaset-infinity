@@ -456,6 +456,151 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
 (function(){var KEY='prem_resume_map';function loadM(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return{};}}function saveM(m){try{localStorage.setItem(KEY,JSON.stringify(m));}catch(e){}}function fmtT(ms){var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return(h>0?(h+':'):'')+(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc;}function getCurKey(){if(typeof S==='undefined')return'';var d=S.det||{};return String(d.stream_id||d.id||d.name||S.url||'');}var pendingSeek=0,resSel=true;setInterval(function(){if(!document.body.classList.contains('fs')||!window.webapis||!webapis.avplay)return;var k=getCurKey();if(!k)return;try{var cur=webapis.avplay.getCurrentTime(),dur=webapis.avplay.getDuration();if(cur>5000&&dur>30000){var m=loadM();if(cur>=dur-45000){delete m[k];}else{m[k]={pos:cur,dur:dur,ts:Date.now()};}saveM(m);}}catch(e){}},2000);if(typeof playIt==='function'){var _pi=playIt;playIt=function(){var r=_pi.apply(this,arguments);if(pendingSeek>0){var sk=pendingSeek;pendingSeek=0;var tries=0,iv=setInterval(function(){tries++;if(tries>25){clearInterval(iv);return;}try{if(window.webapis&&webapis.avplay&&webapis.avplay.getDuration()>0){webapis.avplay.seekTo(sk,function(){},function(){});clearInterval(iv);}}catch(e){}},350);}return r;};}function paintResBtn(btn){if(!btn)return;btn.style.outline=resSel?'5px solid #facc15':'none';btn.style.transform=resSel?'scale(1.07)':'scale(1)';}setInterval(function(){var dv=document.getElementById('detail-view');if(!dv||dv.style.display==='none'||document.body.classList.contains('fs')){var old=document.getElementById('det-resume-row');if(old)old.remove();resSel=true;return;}var k=getCurKey(),rec=k?loadM()[k]:null;var ex=document.getElementById('det-resume-row');if(!rec||!rec.pos||rec.pos<5000){if(ex)ex.remove();return;}var btns=dv.querySelectorAll('button,div');var playBtn=null;for(var i=0;i<btns.length;i++){var tx=(btns[i].textContent||'').replace(/\s+/g,' ').trim();if(/Riproduci$/i.test(tx)&&tx.length<=15){playBtn=btns[i];break;}}if(!playBtn||!playBtn.parentElement||!playBtn.parentElement.parentElement)return;if(!ex){resSel=true;ex=document.createElement('div');ex.id='det-resume-row';ex.style.cssText='margin-top:14px;display:flex;align-items:center';var b=document.createElement('div');b.id='det-resume-btn';b.style.cssText='display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:16px;background:linear-gradient(90deg,#ff1e1e 0%,#dc2626 100%);color:#fff;font-size:23px;font-weight:900;cursor:pointer;border:3px solid #fff;box-shadow:0 10px 28px rgba(255,30,30,.6);transition:transform .12s';ex.appendChild(b);playBtn.parentElement.parentElement.insertBefore(ex,playBtn.parentElement.nextSibling);}var btn=document.getElementById('det-resume-btn');btn.textContent='▶️ Continua da '+fmtT(rec.pos);paintResBtn(btn);btn.onclick=function(){pendingSeek=rec.pos;playBtn.click();};},200);window.addEventListener('keydown',function(e){var btn=document.getElementById('det-resume-btn'),dv=document.getElementById('detail-view');if(!btn||!dv||dv.style.display==='none'||document.body.classList.contains('fs'))return;var k=e.keyCode;if(k===40&&!resSel){resSel=true;paintResBtn(btn);e.preventDefault();e.stopImmediatePropagation();}else if(k===38&&resSel){resSel=false;paintResBtn(btn);e.preventDefault();e.stopImmediatePropagation();}else if(k===13&&resSel){btn.click();e.preventDefault();e.stopImmediatePropagation();}},true);})();
 (function(){var forcedFor='';setInterval(function(){var hdr=document.querySelector('.sec-title,h1,h2,.hub-title');var title=(hdr?hdr.textContent:'').trim();if(!/mediaset|infinity|netflix|prime|disney|paramount/i.test(title)){forcedFor='';return;}var btns=document.querySelectorAll('div,button,span');var filmBtn=null,serBtn=null;for(var i=0;i<btns.length;i++){var t=(btns[i].textContent||'').trim(),r=btns[i].getBoundingClientRect();if(r.width>0&&r.top<280&&r.left>700&&btns[i].children.length===0){if(/^Film$/i.test(t))filmBtn=btns[i];else if(/^Serie(\s+TV)?$/i.test(t))serBtn=btns[i];}}if(filmBtn&&serBtn&&forcedFor!==title){forcedFor=title;filmBtn.click();setTimeout(function(){if(filmBtn)filmBtn.click();},150);}},220);})();
 (function(){var KEY='prem_resume_map';function loadM(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return{};}}function saveM(m){try{localStorage.setItem(KEY,JSON.stringify(m));}catch(e){}}function fmtT(ms){var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return(h>0?(h+':'):'')+(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc;}function getCurKey(){if(typeof S==='undefined')return'';var d=S.det||{};return String(d.stream_id||d.id||d.name||S.url||'');}var pendingSeek=0;setInterval(function(){if(!document.body.classList.contains('fs')||!window.webapis||!webapis.avplay)return;var k=getCurKey();if(!k)return;try{var cur=webapis.avplay.getCurrentTime(),dur=webapis.avplay.getDuration();if(cur>5000&&dur>30000){var m=loadM();if(cur>=dur-45000){delete m[k];}else{m[k]={pos:cur,dur:dur,ts:Date.now()};}saveM(m);}}catch(e){}},2500);if(typeof playIt==='function'){var _pi=playIt;playIt=function(){var r=_pi.apply(this,arguments);if(pendingSeek>0){var sk=pendingSeek;pendingSeek=0;var tries=0,iv=setInterval(function(){tries++;if(tries>25){clearInterval(iv);return;}try{if(window.webapis&&webapis.avplay&&webapis.avplay.getDuration()>0){webapis.avplay.seekTo(sk,function(){},function(){});clearInterval(iv);}}catch(e){}},350);}return r;};}setInterval(function(){var dv=document.getElementById('detail-view');if(!dv||dv.style.display==='none'||document.body.classList.contains('fs')){var old=document.getElementById('det-resume-row');if(old)old.remove();return;}if(document.getElementById('det-resume-row'))return;var k=getCurKey(),rec=k?loadM()[k]:null;if(!rec||!rec.pos||rec.pos<5000)return;var btns=dv.querySelectorAll('button,div');var playBtn=null;for(var i=0;i<btns.length;i++){var tx=(btns[i].textContent||'').replace(/\s+/g,' ').trim();if(/Riproduci$/i.test(tx)&&tx.length<=15){playBtn=btns[i];break;}}if(!playBtn||!playBtn.parentElement||!playBtn.parentElement.parentElement)return;var ex=document.createElement('div');ex.id='det-resume-row';ex.style.cssText='margin-top:12px;display:flex;align-items:center';var b=document.createElement('div');b.id='det-resume-btn';b.style.cssText='display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:14px;background:linear-gradient(90deg,#ff1e1e 0%,#dc2626 100%);color:#fff;font-size:21px;font-weight:900;cursor:pointer;border:2px solid #fff;box-shadow:0 8px 24px rgba(255,30,30,.55)';b.textContent='🔴 Tasto Rosso o 1 • Continua da '+fmtT(rec.pos);b.onclick=function(){pendingSeek=rec.pos;playBtn.click();};ex.appendChild(b);playBtn.parentElement.parentElement.insertBefore(ex,playBtn.parentElement.nextSibling);},300);window.addEventListener('keydown',function(e){var btn=document.getElementById('det-resume-btn'),dv=document.getElementById('detail-view');if(!btn||!dv||dv.style.display==='none'||document.body.classList.contains('fs'))return;if(e.keyCode===403||e.keyCode===49){btn.click();e.preventDefault();e.stopImmediatePropagation();}},true);})();
+(function () {
+  var KEY = 'prem_resume_map';
+  function loadM() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function saveM(m) { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {} }
+  function fmtT(ms) {
+    var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sc = s % 60;
+    return (h > 0 ? h + ':' : '') + (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc;
+  }
+  function getCurKey() {
+    if (typeof S === 'undefined') return '';
+    var d = S.det || {};
+    return String(d.stream_id || d.id || d.name || S.url || '');
+  }
+
+  // Registra tasto Rosso su Tizen se disponibile
+  try {
+    if (window.tizen && tizen.tvinputdevice && tizen.tvinputdevice.registerKey) {
+      tizen.tvinputdevice.registerKey('ColorF0Red');
+    }
+  } catch (e) {}
+
+  var pendingSeek = 0;
+
+  function applySeekWhenReady(sk) {
+    var tries = 0, lastDur = -1;
+    var iv = setInterval(function () {
+      tries++;
+      if (tries > 40) { clearInterval(iv); return; }
+      try {
+        if (!window.webapis || !webapis.avplay) return;
+        var st = webapis.avplay.getState && webapis.avplay.getState();
+        var dur = webapis.avplay.getDuration();
+        if ((st === 'PLAYING' || st === 'PAUSED') && dur > 0 && sk < dur - 2000) {
+          webapis.avplay.seekTo(sk, function () {}, function () {});
+          clearInterval(iv);
+        }
+        lastDur = dur;
+      } catch (e) {}
+    }, 300);
+  }
+
+  // Wrap sicuro anche se playIt viene definita dopo
+  var wrapTries = 0;
+  var wrapIv = setInterval(function () {
+    wrapTries++;
+    if (wrapTries > 100) { clearInterval(wrapIv); return; }
+    if (typeof window.playIt === 'function' && !window.playIt._resumeWrapped) {
+      var _pi = window.playIt;
+      var wrapped = function () {
+        var r = _pi.apply(this, arguments);
+        if (pendingSeek > 0) {
+          var sk = pendingSeek;
+          pendingSeek = 0;
+          applySeekWhenReady(sk);
+        }
+        return r;
+      };
+      wrapped._resumeWrapped = true;
+      window.playIt = wrapped;
+      clearInterval(wrapIv);
+    }
+  }, 200);
+
+  // Salvataggio posizione
+  setInterval(function () {
+    if (!document.body.classList.contains('fs') || !window.webapis || !webapis.avplay) return;
+    var k = getCurKey();
+    if (!k) return;
+    try {
+      var cur = webapis.avplay.getCurrentTime(), dur = webapis.avplay.getDuration();
+      if (cur > 5000 && dur > 30000) {
+        var m = loadM();
+        if (cur >= dur - 45000) delete m[k];
+        else m[k] = { pos: cur, dur: dur, ts: Date.now() };
+        saveM(m);
+      }
+    } catch (e) {}
+  }, 2500);
+
+  function triggerResume(rec, playBtn) {
+    pendingSeek = rec.pos;
+    if (playBtn && typeof playBtn.click === 'function') {
+      playBtn.click();
+    } else if (typeof window.playIt === 'function') {
+      window.playIt();
+      applySeekWhenReady(rec.pos);
+    }
+  }
+
+  // Inserimento bottone accessibile da telecomando e click
+  setInterval(function () {
+    var dv = document.getElementById('detail-view');
+    if (!dv || dv.style.display === 'none' || document.body.classList.contains('fs')) {
+      var old = document.getElementById('det-resume-row');
+      if (old) old.remove();
+      return;
+    }
+    if (document.getElementById('det-resume-row')) return;
+
+    var k = getCurKey(), rec = k ? loadM()[k] : null;
+    if (!rec || !rec.pos || rec.pos < 5000) return;
+
+    var btns = dv.querySelectorAll('button,div,[role="button"]');
+    var playBtn = null;
+    for (var i = 0; i < btns.length; i++) {
+      var tx = (btns[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (/Riproduci$/i.test(tx) && tx.length <= 15) { playBtn = btns[i]; break; }
+    }
+    if (!playBtn || !playBtn.parentElement || !playBtn.parentElement.parentElement) return;
+
+    var ex = document.createElement('div');
+    ex.id = 'det-resume-row';
+    ex.style.cssText = 'margin-top:12px;display:flex;align-items:center;position:relative;z-index:20';
+
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'det-resume-btn';
+    b.style.cssText = 'display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:14px;background:linear-gradient(90deg,#ff1e1e 0%,#dc2626 100%);color:#fff;font-size:21px;font-weight:900;cursor:pointer;border:2px solid #fff;box-shadow:0 8px 24px rgba(255,30,30,.55)';
+    b.textContent = '🔴 Tasto Rosso o 1 • Continua da ' + fmtT(rec.pos);
+
+    var onActivate = function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      triggerResume(rec, playBtn);
+    };
+    b.addEventListener('click', onActivate);
+    b.addEventListener('keydown', function (ev) {
+      if (ev.keyCode === 13) onActivate(ev);
+    });
+
+    ex.appendChild(b);
+    playBtn.parentElement.parentElement.insertBefore(ex, playBtn.parentElement.nextSibling);
+  }, 300);
+
+  window.addEventListener('keydown', function (e) {
+    var btn = document.getElementById('det-resume-btn');
+    var dv = document.getElementById('detail-view');
+    if (!btn || !dv || dv.style.display === 'none' || document.body.classList.contains('fs')) return;
+    if (e.keyCode === 403 || e.keyCode === 49) {
+      btn.click();
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+})();
 
 
 
