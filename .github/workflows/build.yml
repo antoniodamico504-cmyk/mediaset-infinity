@@ -1,0 +1,20 @@
+name: Build Premium WGT
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package WGT
+        run: |
+          rm -rf .git .github
+          zip -r premium.wgt .
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v30.0.${{ github.run_number }}
+          name: Premium v30.0.${{ github.run_number }}
+          files: premium.wgt
