@@ -1,24 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://antonio.iptv/ScreenIPTV" version="29.0.0" viewmodes="maximized">
-    <tizen:application id="AntIPTV001.ScreenIPTV" package="AntIPTV001" required_version="3.0"/>
+<widget xmlns="http://w3.org" xmlns:tizen="http://tizen.org" id="http://yourdomain/Premium" version="1.0.0" viewmodes="maximized">
+    <tizen:application id="AntIPTV001.Premium" package="AntIPTV001" required_version="2.3"/>
     <content src="index.html"/>
     <access origin="*" subdomains="true"/>
-    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <feature name="http://tizen.org"/>
     <icon src="icon.png"/>
-    <name>Sicilia Prime</name>
-
-    <tizen:privilege name="http://tizen.org/privilege/internet"/>
-    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <name>Premium</name>
+    <tizen:privilege name="http://tizen.org"/>
+    <tizen:privilege name="http://tizen.org"/>
     <tizen:profile name="tv-samsung"/>
     <tizen:setting screen-orientation="landscape" context-menu="enable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
 </widget>
-
-
-
-
-
-
-
-
-
-
