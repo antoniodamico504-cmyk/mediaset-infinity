@@ -13,6 +13,7 @@ jobs:
       - name: Package WGT
         run: |
           rm -rf .git .github
+          python3 -c 'w="http://w3.org"; t="http://tizen.org"; open("config.xml","w").write(f"<?xml version=\"1.0\" encoding=\"UTF-8\"?><widget xmlns=\"{w}\" xmlns:tizen=\"{t}/ns/widgets\" id=\"http://yourdomain/Premium\" version=\"1.0.0\" viewmodes=\"maximized\"><tizen:application id=\"AntIPTV001.Premium\" package=\"AntIPTV001\" required_version=\"2.3\"/><content src=\"index.html\"/><access origin=\"*\" subdomains=\"true\"/><feature name=\"{t}/feature/screen.size.all\"/><icon src=\"icon.png\"/><name>Premium</name><tizen:privilege name=\"{t}/privilege/internet\"/><tizen:privilege name=\"{t}/privilege/tv.inputdevice\"/><tizen:profile name=\"tv-samsung\"/><tizen:setting screen-orientation=\"landscape\" context-menu=\"enable\" background-support=\"disable\" encryption=\"disable\" install-location=\"auto\" hwkey-event=\"enable\"/></widget>")'
           zip -r premium.wgt .
       - name: Release
         uses: softprops/action-gh-release@v2
@@ -20,3 +21,5 @@ jobs:
           tag_name: v31.0.${{ github.run_number }}
           name: Premium v31.0.${{ github.run_number }}
           files: premium.wgt
+
+
