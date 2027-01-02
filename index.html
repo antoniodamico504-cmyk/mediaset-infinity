@@ -609,6 +609,15 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
   },true);
 })();
 (function(){
+  (function(){
+  setInterval(function(){
+    if(typeof S!=='undefined'&&S.tab==='live'){
+      var c=document.getElementById('cat-list');
+      if(c&&!c.innerHTML.trim()&&typeof fLive==='function'){if(typeof rCat==='function')rCat();if(typeof fCat==='function')fCat();fLive();}
+    }
+  },300);
+})();
+
   var mList=[],mOn=false,idx=0,tStr='';
   function renderM(){
     var b=document.getElementById('prem-shelves');
