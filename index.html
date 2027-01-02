@@ -563,7 +563,7 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     }
 
     }
-  }
+  
 
   setInterval(draw,140);
 
@@ -581,7 +581,7 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
       else if(k===40&&mIdx+5<sh.items.length)mIdx+=5;
       else if(k===13&&typeof openDet==='function'){box.style.display='none';openDet(sh.items[mIdx]);}
       draw();return;
-    }
+    } 
     var cur=shList[rIdx]||{items:[]},pLen=Math.min(12,cur.items.length);
     if(k===37){if(cIdx>0)cIdx--;else{S.z='nav';upd();}}
     else if(k===39&&cIdx<pLen)cIdx++;
