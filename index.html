@@ -602,7 +602,8 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     else if(k===38){if(rIdx>0){rIdx--;cIdx=0;}else{S.z='nav';upd();}}
     else if(k===13){
             if(cIdx===pLen){moreOpen=true;mIdx=0;}
-      else if(typeof openDet==='function'){S.prev=S.tab;box.style.display='none';openDet(cur.items[cIdx]);S.z='det';upd();}
+            else if(typeof openDet==='function'){S.prev=S.tab;box.style.display='none';openDet(cur.items[cIdx]);}
+
 
       
     }
@@ -687,7 +688,8 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     else if(k===13&&typeof openDet==='function'&&mList[idx]){
       S.prev=S.tab;mOn=false;
       document.getElementById('prem-shelves').style.display='none';
-      openDet(mList[idx]);S.z='det';if(typeof upd==='function')upd();
+            openDet(mList[idx]);
+
     }
     renderM();
   },true);
