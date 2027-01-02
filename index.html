@@ -784,7 +784,12 @@ if(k===10009||k===27||k===8){
   window.addEventListener('keydown',function(e){
     if(typeof S==='undefined'||(S.tab!=='settings'&&S.tab!=='set'))return;
     var k=e.keyCode;
+        if(document.activeElement&&document.activeElement.tagName==='INPUT'){
+      if(k===65376||k===65385||k===13){document.activeElement.blur();}
+      return;
+    }
     e.stopImmediatePropagation();e.preventDefault();
+
     var sv=document.getElementById('settings-view');
     if(k===10009||k===27||k===8){
       if(sv)sv.style.display='none';
