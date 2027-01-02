@@ -752,7 +752,8 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
   setTimeout(function(){clearInterval(_boot);},5000);
 })();
 
-document.documentElement.addEventListener('keydown',function(e){
+window.addEventListener('keydown',function(e){
+
   if(typeof S==='undefined')return;
   var k=e.keyCode;
   if(S.tab==='settings'||S.tab==='set'){
@@ -795,7 +796,8 @@ document.documentElement.addEventListener('keydown',function(e){
     if(grid){
       var cards=grid.querySelectorAll('.ps-card');
       if(!cards.length)return;
-      if([37,38,39,40,13,10009,27,8].indexOf(k)===-1)return;
+            if(k!==37&&k!==38&&k!==39&&k!==40&&k!==13&&k!==10009&&k!==27&&k!==8)return;
+
       e.stopImmediatePropagation();e.preventDefault();
       if(k===10009||k===27||k===8){
         var bk=box.querySelector('.ps-back,[data-back]');
