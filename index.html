@@ -786,7 +786,9 @@ if(k===10009||k===27||k===8){
     var k=e.keyCode;
         if(document.activeElement&&document.activeElement.tagName==='INPUT'){
       if(k===65376||k===65385||k===13){document.activeElement.blur();}
-      return;
+    
+                e.stopImmediatePropagation();return;
+
     }
     e.stopImmediatePropagation();e.preventDefault();
 
@@ -800,6 +802,7 @@ if(k===10009||k===27||k===8){
       if(typeof rPlat==='function')rPlat();
       if(typeof rHomeRow==='function')rHomeRow();
       return;
+      
     }
     var raw=sv?sv.querySelectorAll('.s-opt,.in-f,.dbtn,button,input'):[];
     var items=[],i;
