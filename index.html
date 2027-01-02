@@ -891,12 +891,11 @@ if(k===10009||k===27||k===8){
   var b=document.getElementById('prem-shelves');
   if(!b||b.style.display==='none')return;
   var gEl=b.querySelector('.ps-grid');
-  if(gEl&&!gEl.getAttribute('data-locked')){
-    gEl.setAttribute('data-locked','1');
-    var first=gEl.querySelector('.ps-card');
-    if(first)first.classList.add('focused');
+  if(gEl&&!gEl.getAttribute('data-locked')&&typeof renderM==='function'){
+    renderM();
   }
-},250);
+},150);
+
 
 </script>
 
