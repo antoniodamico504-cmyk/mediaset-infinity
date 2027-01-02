@@ -509,9 +509,9 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     return cid;
   }
 
-      var src=(S.tab==='vod')?(S.vl||[]):(S.erl||[]);
+        function buildShelves(){
+    var src=(S.tab==='vod')?(S.vl||[]):(S.erl||[]);
 
-    var src=(S.tab==='vod')?(S.vl||[]):(S.sl||[]);
     lastLen=src.length;
     var map={},order=[];
     for(var i=0;i<src.length;i++){
@@ -532,11 +532,14 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
   function draw(){
     var active=(typeof S!=='undefined'&&(S.tab==='vod'||S.tab==='series')&&!isBlocked());
     var ids=['cat-bar','sub-bar','grid-view','vod-grid','footer-bar'];
-    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el)el.style.display=active?'none':'';}
-        var src=(S.tab==='vod')?(S.vl||[]):(S.erl||[]);
+        for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el)el.style.display=active?'none':'';}
+    if(!active){box.style.display='none';return;}
+    var src=(S.tab==='vod')?(S.vl||[]):(S.erl||[]);
 
-    var src=(S.tab==='vod')?(S.vl||[]):(S.sl||[]);
-        if(S.tab==='series'&&!src.length&&!window._psSerReq){window._psSerReq=true;if(typeof loadSeries==='function')loadSeries();else if(typeof getSeries==='function')getSeries();else if(typeof openTab==='function')openTab('series');}
+        
+
+    
+        
     if(lastTab!==S.tab||lastLen!==src.length){lastTab=S.tab;buildShelves();}
     box.style.display='flex';
     var lbl=S.tab==='vod'?'Film':'Serie TV';
