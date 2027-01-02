@@ -673,6 +673,12 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
         var ps=document.getElementById('prem-shelves');if(ps)ps.style.display='flex';
         if(typeof upd==='function')upd();
       }
+      return;
+    }
+    if(!mOn)return;
+    if([37,38,39,40,13].indexOf(k)===-1)return;
+    e.stopImmediatePropagation();e.preventDefault();
+    if(k===37){if(idx>0)idx--;}
 
       
     else if(k===39&&idx<mList.length-1)idx++;
