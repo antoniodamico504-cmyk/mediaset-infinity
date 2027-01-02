@@ -635,10 +635,13 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
       var cats=(typeof S!=='undefined'&&S.tab==='vod')?(S.vc||[]):(S.erc||[]);
       var cMap={};for(var j=0;j<cats.length;j++)cMap[String(cats[j].id||cats[j].category_id)]=cats[j].name||cats[j].category_name;
       mList=[];
+            var tLow=tit.toLowerCase();
       for(var i=0;i<src.length;i++){
         var g=String(src[i].catName||src[i].group||cMap[String(src[i].cat)]||'Tutti');
-        if(g===tit)mList.push(src[i]);
+        if(g===tit||g.toLowerCase()===tLow||g.toLowerCase().indexOf(tLow)!==-1)mList.push(src[i]);
       }
+      if(!mList.length)mList=src.slice(0,60);
+
     }
     var gEl=b.querySelector('.ps-grid');
     if(!gEl||!mList.length)return;
