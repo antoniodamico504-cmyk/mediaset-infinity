@@ -610,7 +610,7 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
 })();
 (function(){
   var mList=[],mOn=false,idx=0,tStr='';
-  function fMore(){
+  function renderM(){
     var b=document.getElementById('prem-shelves');
     if(!b||b.style.display!=='flex'){mOn=false;return;}
     var h=b.querySelector('.ps-head span');
@@ -631,16 +631,23 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     if(!gEl||!mList.length)return;
     var curR=Math.floor(idx/6),stR=Math.max(0,curR-1),pStart=stR*6;
     var vis=mList.slice(pStart,pStart+12);
+    gEl.setAttribute('data-locked','1');
     gEl.style.cssText='display:grid;grid-template-columns:repeat(6,1fr);gap:24px;padding:6px 4px;margin-top:'+(stR>0?'-60px':'0');
     gEl.innerHTML=vis.map(function(it,ix){
       var ri=pStart+ix,img=it.img||it.logo||it.stream_icon||it.cover||'',rt=it.rate||it.rating||'8.0';
       return '<div class="ps-card '+(ri===idx?'foc':'')+'" style="width:100%!important;min-width:0!important"><div class="ps-pbox" style="height:420px">'+(img?'<img src="'+img+'" onerror="this.style.display=\'none\'">':'')+'<div class="ps-rate">★ '+rt+'</div></div><div class="ps-cap">'+(it.name||'')+'</div></div>';
     }).join('');
   }
-  setInterval(fMore,90);
+  var obs=new MutationObserver(function(){
+    var b=document.getElementById('prem-shelves');
+    if(!b||b.style.display!=='flex'){mOn=false;return;}
+    var gEl=b.querySelector('.ps-grid');
+    if(gEl&&!gEl.getAttribute('data-locked'))renderM();
+  });
+  setTimeout(function(){var b=document.getElementById('prem-shelves');if(b)obs.observe(b,{childList:true,subtree:true});},500);
   document.addEventListener('keydown',function(e){
     var k=e.keyCode;
-    if(typeof S!=='undefined'&&(S.det||S.z==='det')&&(k===13||k===10009||k===27||k===8)){
+    if(typeof S!=='undefined'&&(S.det||S.z==='det')){
       S.prev=S.tab;
       if(k===10009||k===27||k===8){
         e.stopImmediatePropagation();e.preventDefault();
@@ -663,9 +670,10 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
       document.getElementById('prem-shelves').style.display='none';
       openDet(mList[idx]);S.z='det';if(typeof upd==='function')upd();
     }
-    fMore();
+    renderM();
   },true);
 })();
+
 
 
   
