@@ -687,6 +687,7 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
   },true);
 })();
 
+(function(){var _g=goTab;goTab=function(tb,kp){if(tb!=='live'){try{if(window.webapis&&webapis.avplay){webapis.avplay.stop();webapis.avplay.close();}}catch(e){}var v=document.querySelector('video');if(v){v.pause();v.src='';}}return _g.apply(this,arguments);};})();
 
 
   
