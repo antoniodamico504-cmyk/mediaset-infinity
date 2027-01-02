@@ -560,9 +560,9 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
       var visSh=shList.slice(rIdx,rIdx+2);
       box.innerHTML='<div class="ps-head"><span>'+lbl+'</span><span style="font-size:18px;color:#94a3b8">Categoria '+(rIdx+1)+' di '+shList.length+' • Scorri a destra fino a MORE</span></div>'+
         visSh.map(function(sh,off){
-          var realR=rIdx+off,prev=sh.items.slice(0,12),tot=prev.length+1,maxS=Math.max(0,tot-5);
+          var realR=rIdx+off,prev=sh.items.slice(0,12),tot=prev.length+1,maxS=Math.max(0,tot-6);
           var cStart=(realR===rIdx)?Math.min(maxS,Math.max(0,cIdx-1)):0,rowH='';
-          for(var c=cStart;c<Math.min(tot,cStart+5);c++){
+          for(var c=cStart;c<Math.min(tot,cStart+6);c++){
             var foc=(S.z!=='nav'&&realR===rIdx&&c===cIdx);
             if(c<prev.length){
               var it=prev[c],img=it.img||it.logo||it.stream_icon||it.cover||'',rt=it.rate||it.rating||'8.0';
@@ -590,7 +590,8 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
       else if(k===39&&mIdx<sh.items.length-1)mIdx++;
       else if(k===38&&mIdx>=5)mIdx-=5;
       else if(k===40&&mIdx+5<sh.items.length)mIdx+=5;
-      else if(k===13&&typeof openDet==='function'){box.style.display='none';openDet(sh.items[mIdx]);}
+            else if(k===13&&typeof openDet==='function'){S.prev=S.tab;box.style.display='none';openDet(sh.items[mIdx]);S.z='det';upd();}
+
       draw();return;
     } 
     var cur=shList[rIdx]||{items:[]},pLen=Math.min(12,cur.items.length);
@@ -599,8 +600,10 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     else if(k===40&&rIdx<shList.length-1){rIdx++;cIdx=0;}
     else if(k===38){if(rIdx>0){rIdx--;cIdx=0;}else{S.z='nav';upd();}}
     else if(k===13){
-      if(cIdx===pLen){moreOpen=true;mIdx=0;}
-      else if(typeof openDet==='function'){box.style.display='none';openDet(cur.items[cIdx]);}
+            if(cIdx===pLen){moreOpen=true;mIdx=0;}
+      else if(typeof openDet==='function'){S.prev=S.tab;box.style.display='none';openDet(cur.items[cIdx]);S.z='det';upd();}
+
+      
     }
     draw();
   },true);
