@@ -658,6 +658,22 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     }
   },300);
   setTimeout(function(){clearInterval(_boot);},5000);
+
+    var _g2=goTab;
+  goTab=function(tb,kp){
+    var res=_g2.apply(this,arguments);
+    if(tb==='vod'||tb==='series'||tb==='ser'){
+      ['cat-bar','sub-bar','grid-view','vod-grid','series-grid'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='flex';});
+    }
+    if(tb==='settings'||tb==='set'){
+      ['detail-view','plat-view','home-view','live-view','grid-view','guide-view','fav-view','prem-shelves','sh-home'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
+      var sv=document.getElementById('settings-view')||document.getElementById('set-view');
+      if(sv){sv.style.display='flex';sv.style.position='fixed';sv.style.inset='80px 0 0 0';sv.style.zIndex='9999';sv.style.background='#07101d';}
+      S.tab='settings';S.z='set';S.sf=0;
+      if(typeof rSet==='function')rSet();
+    }
+    return res;
+  };
 })();
 </script>
 </body>
