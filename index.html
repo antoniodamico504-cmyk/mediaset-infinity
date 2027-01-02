@@ -610,12 +610,14 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
 })();
 (function(){
   (function(){
-      setInterval(function(){
+          setInterval(function(){
       if(typeof S!=='undefined'&&S.tab==='live'&&typeof rLive==='function'){
-        var c=document.getElementById('live-cats')||document.getElementById('cat-list');
-        if(!c||!c.innerHTML.trim()){fLive();rLive();}
+        if(S.lc&&S.lc.length&&S.cc!==S.lc){S.cc=S.lc;fLive();rLive();}
+        var c=document.getElementById('cat-list');
+        if(c&&!c.innerHTML.trim()){fLive();rLive();}
       }
     },300);
+
 
 })();
 
