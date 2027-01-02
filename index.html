@@ -706,6 +706,9 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
   },true);
   var _g=goTab;
   goTab=function(tb,kp){
+          if(tb==='live'&&(S.tab==='vod'||S.tab==='series')){try{if(window.webapis&&webapis.avplay){webapis.avplay.stop();webapis.avplay.close();}}catch(e){}var v=document.querySelector('video');if(v){v.pause();v.src='';}['player-wrap','live-osd','osd','av-obj','player-view','p-view'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});document.getElementById('detail-view').style.display='flex';S.z='det';if(typeof upd==='function')upd();return;}
+      if(tb==='settings'||tb==='set'){['detail-view','plat-view','home-view','live-view','grid-view','guide-view','fav-view','prem-shelves'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});var sv=document.getElementById('settings-view')||document.getElementById('set-view');if(sv)sv.style.display='flex';S.tab='settings';S.z='settings';if(typeof upd==='function')upd();return;}
+
     if(_backFromLive&&tb==='home'){
       _backFromLive=false;
       try{if(window.webapis&&webapis.avplay){webapis.avplay.stop();webapis.avplay.close();}}catch(e){}
