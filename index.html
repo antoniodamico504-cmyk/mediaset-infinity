@@ -531,6 +531,7 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el)el.style.display=active?'none':'';}
     if(!active){box.style.display='none';return;}
     var src=(S.tab==='vod')?(S.vl||[]):(S.sl||[]);
+        if(S.tab==='series'&&!src.length&&!window._psSerReq){window._psSerReq=true;if(typeof loadSeries==='function')loadSeries();else if(typeof getSeries==='function')getSeries();else if(typeof openTab==='function')openTab('series');}
     if(lastTab!==S.tab||lastLen!==src.length){lastTab=S.tab;buildShelves();}
     box.style.display='flex';
     var lbl=S.tab==='vod'?'Film':'Serie TV';
