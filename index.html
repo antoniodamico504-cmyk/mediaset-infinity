@@ -514,13 +514,15 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
 
      var moreList=[],moreTitle='',moreIdx=0,lastTab='',lastLen=0;
   function buildShelves(){
-    var src=(S.tab==='vod')?(S.vl||[]):(S.er||[]);
+        var src=(S.tab==='vod')?(S.vl||[]):(S.sl||S.er||[]);
+
     lastLen=src.length;
     var map={},order=[];
     var cMap={};
     if(S.cc&&S.cc.length){for(var c=0;c<S.cc.length;c++)cMap[String(S.cc[c].id)]=S.cc[c].name;}
     for(var i=0;i<src.length;i++){
-      var g=String(src[i].catName||src[i].group||cMap[String(src[i].cat)]||'Tutti');
+            var g=String((typeof getCatName==='function'?getCatName(src[i].cat||src[i].category_id):'')||src[i].catName||src[i].group||'Tutti');
+
       if(!map[g]){map[g]=[];order.push(g);}
       map[g].push(src[i]);
     }
@@ -547,7 +549,9 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     var ids=['cat-bar','sub-bar','grid-view','vod-grid','series-grid','filter-bar'];
     for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el)el.style.display=active?'none':'';}
     if(!active){box.style.display='none';return;}
-    var src=(S.tab==='vod')?(S.vl||[]):(S.er||[]);
+        var src=(S.tab==='vod')?(S.vl||[]):(S.sl||S.er||[]);
+
+
     if(S.tab!==lastTab||src.length!==lastLen||!shList.length){lastTab=S.tab;buildShelves();}
     box.style.display='flex';
     if(!shList.length){box.innerHTML='<div style="color:#fff;font-size:24px;margin:auto;">Caricamento catalogo...</div>';return;}
