@@ -665,19 +665,16 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     var k=e.keyCode;
     if(typeof S!=='undefined'&&(S.det||S.z==='det')){
       S.prev=S.tab;
-      if(k===10009||k===27||k===8){
+            if(k===10009||k===27||k===8){
         e.stopImmediatePropagation();e.preventDefault();
         S.det=null;S.z='grid';
         document.getElementById('detail-view').style.display='none';
         document.getElementById('grid-view').style.display='flex';
+        var ps=document.getElementById('prem-shelves');if(ps)ps.style.display='flex';
         if(typeof upd==='function')upd();
       }
-      return;
-    }
-    if(!mOn)return;
-    if([37,38,39,40,13].indexOf(k)===-1)return;
-    e.stopImmediatePropagation();e.preventDefault();
-    if(k===37){if(idx>0)idx--;}
+
+      
     else if(k===39&&idx<mList.length-1)idx++;
     else if(k===38&&idx>=6)idx-=6;
     else if(k===40&&idx+6<mList.length)idx+=6;
@@ -723,6 +720,8 @@ function applyKidsFilter(isKids){if(typeof S==='undefined')return;if(!rawData&&S
     }
     var res=_g.apply(this,arguments);
     if(tb==='home'){S.z='top';S.f=0;if(typeof upd==='function')upd();}
+        if(tb==='set'||tb==='guide'){var vId=tb==='set'?'set-view':'guide-view';var el=document.getElementById(vId)||document.getElementById('settings-view');if(el)el.style.display='flex';S.z=tb;if(typeof upd==='function')upd();}
+
     return res;
   };
   var _boot=setInterval(function(){
