@@ -718,7 +718,11 @@ if(k===10009||k===27||k===8){
   },true);
   var _g=goTab;
     goTab=function(tb,kp){
+            if(_backFromVod&&tb==='home'){_backFromVod=false;try{if(window.webapis&&webapis.avplay){webapis.avplay.stop();webapis.avplay.close();}}catch(e){}var v=document.querySelector('video');if(v){v.pause();v.src='';}['player-wrap','live-osd','osd','av-obj','player-view','p-view'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});var dv=document.getElementById('detail-view');if(dv&&S.det){dv.style.display='flex';S.z='det';}else{var gv=document.getElementById('grid-view');if(gv)gv.style.display='flex';var ps=document.getElementById('prem-shelves');if(ps)ps.style.display='flex';S.z='grid';}if(typeof upd==='function')upd();return;}
+
     if((tb==='home'||tb==='live')&&(S.tab==='vod'||S.tab==='series')&&document.getElementById('detail-view')&&document.getElementById('detail-view').style.display!=='none'){
+            
+
       try{if(window.webapis&&webapis.avplay){webapis.avplay.stop();webapis.avplay.close();}}catch(e){}
       var v=document.querySelector('video');if(v){v.pause();v.src='';}
       ['player-wrap','live-osd','osd','av-obj','player-view','p-view'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
